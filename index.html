@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protagonistas del Mañana – Evaluación SOBOCE</title>
+<style>
+:root{--dark:#233e39;--green:#4b7c72;--muted:#728574;--gray:#a2aaad;--bg:#f2f5f4;--card:#fff;--gold:#f2c12e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--dark)}
+header{background:var(--green);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand .box{background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center}
+.brand img{height:42px;display:block}
+.brand .sub{font-size:13px;color:var(--gray)}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid #d5dcda;padding:0 14px;flex-wrap:wrap}
+nav button{background:none;border:none;padding:14px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent}
+nav button.act{color:var(--dark);border-bottom-color:var(--green);font-weight:600}
+main{max-width:1040px;margin:0 auto;padding:20px}
+.card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(35,62,57,.08)}
+h2{margin:0 0 12px;font-size:18px}
+input,select,textarea{font:inherit;padding:9px 10px;border:1px solid #c5cecc;border-radius:8px;width:100%;background:#fff;color:var(--dark)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:160px}
+button.p{background:var(--green);color:#fff;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;font:inherit;flex:0 0 auto}
+button.p:hover{background:var(--dark)}
+button.d{background:none;border:none;color:#b03a2e;cursor:pointer;font-size:18px;padding:0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-weight:600}
+.chip.on{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pas{background:var(--green);border:2px solid var(--green);color:#fff;border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:.15s;box-shadow:0 2px 6px rgba(35,62,57,.18)}
+.pas:hover{border-color:var(--dark);transform:translateY(-2px)}
+.pas.done{border-color:#f2c12e;background:var(--green)}
+.pas img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
+.pas .nm{font-weight:700;margin:8px 0 2px;font-size:15px}
+.pas .ca{font-size:12px;color:#e6efec}
+.pas .pr{font-size:12px;color:#fff;margin-top:6px;font-style:italic}
+.pas .st{font-size:12px;margin-top:6px;color:#f2c12e;font-weight:600}
+.evalhead{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.evalhead img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--green)}
+.crit{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2f1}
+.crit:last-of-type{border-bottom:none}
+.crit .n{font-weight:600}
+.crit .ds{font-size:13px;color:var(--muted)}
+.pesos{display:inline-block;background:var(--green);color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;margin-left:6px}
+.sc{display:flex;gap:6px}
+.sb{width:40px;height:40px;border-radius:50%;border:2px solid #c5cecc;background:#fff;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.sb.on{background:var(--green);border-color:var(--green);color:#fff}
+.tot{font-size:22px;font-weight:700;color:var(--green);text-align:right;margin-top:12px}
+.msg{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #e3e9e7;font-size:15px}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.pos{font-weight:700;color:var(--green)}
+/* ganador */
+.stage{position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(circle at 50% 30%,#ffffff 0%,#e4efec 60%,#cfe1dc 100%);padding:28px 20px 30px;text-align:center;border:2px solid var(--green)}
+.stage .kicker{display:inline-block;background:var(--dark);color:#fff;border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:.6px;font-weight:600}
+.trophy{width:250px;height:auto;margin:14px auto 0;display:block;filter:drop-shadow(0 10px 14px rgba(35,62,57,.25));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.winname{font-size:30px;font-weight:800;margin:16px 0 4px;color:var(--dark)}
+.winsub{color:var(--muted);font-size:15px}
+.winscore{display:inline-block;margin:12px 0 4px;background:var(--gold);color:var(--dark);border-radius:999px;padding:8px 20px;font-weight:800;font-size:18px}
+.winmsg{max-width:640px;margin:14px auto 0;font-size:17px;line-height:1.5}
+.winproj{font-style:italic;color:var(--green);margin-top:6px;font-size:15px}
+.logos-end{display:flex;justify-content:center;gap:16px;margin-top:20px;align-items:center}
+.logos-end img{height:44px}
+.values{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.confetti{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot));opacity:.9}}
+.hidden{display:none!important}
+.banner{background:#fff4d6;color:#6b5200;border-radius:8px;padding:10px 14px;margin:14px 20px 0;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="box"><img src="./soboce.png" alt="SOBOCE"></div>
+    <div class="box"><img src="./protagonistas.png" alt="Protagonistas del Mañana"></div>
+  </div>
+  <div class="sub" id="head-sub">Evaluación de proyectos</div>
+</header>
+<div id="notice" class="banner hidden"></div>
+<nav>
+  <button data-t="eva" class="act">1. Evaluar</button>
+  <button data-t="res">2. Ranking y ganador</button>
+  
+</nav>
+<main>
+
+<!-- ============ EVALUAR ============ -->
+<section id="eva">
+  <div class="card">
+    <h2>Seleccione la planta</h2>
+    <div class="chips" id="plChipsE"></div>
+    <div class="row" id="juradoRow">
+      <div><label class="msg">Jurado que califica</label><select id="jSel"></select></div>
+    </div>
+  </div>
+  <div class="card" id="pasList"><p class="msg">Seleccione una planta para ver a sus protagonistas.</p></div>
+  <div class="card hidden" id="evaBox"></div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section id="res" class="hidden">
+  <div id="win"></div>
+  <div class="card">
+    <h2>Ranking por puntaje promedio</h2>
+    <div class="chips" id="plChipsR"></div>
+    <div id="rank"></div>
+  </div>
+</section>
+
+<!-- ============ CONFIGURACIÓN ============ -->
+<section id="cfg" class="hidden">
+  <div class="card">
+    <h2>Jurados por planta</h2>
+    <p class="msg">Los jurados de NACIONAL califican en las tres plantas. Los demás solo ven a los protagonistas de su planta.</p>
+    <div class="row" style="margin-top:10px"><select id="cPl"></select><input id="cJ" placeholder="Nombre del jurado"><button class="p" id="btnJ">Agregar</button></div>
+    <div id="jList" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Títulos de proyecto</h2>
+    <p class="msg">Cada protagonista presenta un proyecto individual. Escriba el título cuando lo tenga; por ahora dice "Proyecto por definir".</p>
+    <div id="tList" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Mensaje de felicitaciones</h2>
+    <textarea id="msgW" rows="3"></textarea>
+    <p class="msg">Se guarda al terminar de escribir.</p>
+  </div>
+</section>
+</main>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ---------- Datos (del programa "Protagonistas del Mañana") ---------- */
+const PLANTAS=['VIACHA','EL PUENTE','WARNES'];
+const P=[
+{id:'SOBV01',pl:'VIACHA',n:'Jael Yosselin Panique Poma',c:'Ingeniería Eléctrica',u:'Universidad Mayor de San Andrés'},
+{id:'SOBV02',pl:'VIACHA',n:'Ronald Ortuño Salazar',c:'Ingeniería Mecánica',u:'Universidad Mayor de San Andrés'},
+{id:'SOBV04',pl:'VIACHA',n:'Anahi Helen Cahuaya Inta',c:'Ingeniería Industrial',u:'Universidad Mayor de San Andrés'},
+{id:'SOBV05',pl:'VIACHA',n:'Alvaro Romer Rojas Arcani',c:'Ingeniería Electromecánica',u:'Universidad Mayor de San Andrés'},
+{id:'SOBV06',pl:'VIACHA',n:'Gabriel Roberto Sanez Quisbert',c:'Ingeniería Electromecánica',u:'Universidad Privada Boliviana'},
+{id:'SOBV07',pl:'VIACHA',n:'Ramiro Fernando Cuentas Luizaga',c:'Ingeniería Civil',u:'Universidad Mayor de San Andrés'},
+{id:'SOBV08',pl:'VIACHA',n:'María del Carmen Melanie Aliaga Medrano',c:'Ingeniería Civil',u:'Universidad Católica Boliviana "San Pablo"'},
+{id:'SOBV09',pl:'VIACHA',n:'Christian Juan Cortez Quispe',c:'Ingeniería en Producción',u:'Universidad Pública de El Alto'},
+{id:'SOBV10',pl:'VIACHA',n:'Nestor Alejandro Brañez Alcon',c:'Ingeniería Química',u:'Universidad Católica Boliviana "San Pablo"'},
+{id:'SOBEP01',pl:'EL PUENTE',n:'Cristhian Fernando Ordoñez Tolay',c:'Ingeniería Civil',u:'Universidad Autónoma Juan Misael Saracho'},
+{id:'SOBEP02',pl:'EL PUENTE',n:'Dagiro Wilfredo Fernandez Giron',c:'Ingeniería Mecatrónica',u:'Universidad Católica Boliviana "San Pablo"'},
+{id:'SOBEP03',pl:'EL PUENTE',n:'María Rosa Copa Romero',c:'Ingeniería Industrial',u:'Universidad Autónoma Juan Misael Saracho'},
+{id:'SOBW01',pl:'WARNES',n:'Felis Condori Chungara',c:'Ingeniería Industrial',u:'Universidad Autónoma Gabriel René Moreno'},
+{id:'SOBW03',pl:'WARNES',n:'Daniela Garcia Medrano',c:'Ingeniería Civil',u:'Universidad Autónoma Gabriel René Moreno'},
+{id:'SOBW04',pl:'WARNES',n:'Julio Cesar Alvarez Cespedes',c:'Ingeniería Civil',u:'Universidad Autónoma Gabriel René Moreno'},
+{id:'SOBW05',pl:'WARNES',n:'Daniela Martinez Delgado',c:'Ingeniería Civil',u:'Universidad Autónoma Gabriel René Moreno'}
+];
+const CRIT=[
+{id:'inn',n:'Innovación y Creatividad',p:15,d:'Propuesta original y disruptiva para operaciones.'},
+{id:'via',n:'Viabilidad Operativa',p:25,d:'Factibilidad real de ejecución en plantas SOBOCE.'},
+{id:'imp',n:'Impacto y Sostenibilidad',p:30,d:'Valor agregado al negocio y retorno de inversión.'},
+{id:'pit',n:'Habilidades de Pitch',p:20,d:'Claridad, argumentación y storytelling persuasivo.'},
+{id:'dis',n:'Diseño Profesional',p:10,d:'Estructura visual limpia orientada a ejecutivos.'}];
+const NIVEL=['','Básico','Mejorable','Bueno','Muy Bueno','Excelente'];
+/* Evaluadores de la lista oficial. NACIONAL califica en las tres plantas. */
+const JURADOS=[
+{id:'N01',pl:'NACIONAL',n:'Estevez Martini Dante Etore',c:'Gerente Nacional de Operaciones'},
+{id:'N02',pl:'NACIONAL',n:'Avila Jesus Carlos',c:'Coordinador Nacional de Calidad'},
+{id:'N03',pl:'NACIONAL',n:'Ampuero Sanjines Emilio Carlos',c:'Coordinador Nacional de Ensacado'},
+{id:'N04',pl:'NACIONAL',n:'Monje Sanjines Marcelo Gonzalo',c:'Coordinador Nacional de Confiabilidad'},
+{id:'N05',pl:'NACIONAL',n:'Blanco Ferri Luis Gabriel',c:'Coordinador Nacional de Procesos'},
+{id:'N06',pl:'NACIONAL',n:'Elio Calvo Torrez Jaime',c:'Coordinador Nacional del CIF'},
+{id:'N07',pl:'NACIONAL',n:'Bilbao La Vieja Quiton Ruben Rodrigo',c:'Coordinador Nacional de Red OT'},
+{id:'E01',pl:'EL PUENTE',n:'Puña Salgueddo Jose Martin',c:'Superintendente de Soporte'},
+{id:'E02',pl:'EL PUENTE',n:'Huayllani Huanaco Raul Alberto',c:'Superintendente de Mantenimiento'},
+{id:'E03',pl:'EL PUENTE',n:'Martinez Bassman Luis Edyl',c:'Superintendente de Producción'},
+{id:'E04',pl:'EL PUENTE',n:'Silbermann Cherroni Max',c:'Gerente de Planta'},
+{id:'E05',pl:'EL PUENTE',n:'Peña Nina Flavio Edgar',c:'Jefe Regional del CIF'},
+{id:'E06',pl:'EL PUENTE',n:'Echalar Baldiviezo Cristo Mauricio',c:'Jefe de Planta'},
+{id:'E07',pl:'EL PUENTE',n:'Garnica Quicania Jesus',c:'Supervisor de Laboratorio'},
+{id:'V01',pl:'VIACHA',n:'Suarez Aguirre Juan Carlos',c:'Superintendente de Producción'},
+{id:'V02',pl:'VIACHA',n:'Mercado Mercado Miguel Eduardo',c:'Superintendente de Soporte'},
+{id:'V03',pl:'VIACHA',n:'Fernandez Peñaranda Hans Marcelo',c:'Superintendente de Mantenimiento'},
+{id:'V04',pl:'VIACHA',n:'Muñoz Cornejo Juan Osvaldo',c:'Gerente de Planta'},
+{id:'V05',pl:'VIACHA',n:'Martinez Mercado Giovanni',c:'Jefe de Planta'},
+{id:'V06',pl:'VIACHA',n:'Plata Muñoz Naren Yamil',c:'Jefe de Planta'},
+{id:'V07',pl:'NACIONAL',n:'Iporre Aviles Karim Jennifer',c:'Gerente Nacional de Gestión Humana'},
+{id:'W01',pl:'WARNES',n:'Verastegui Vargas Pablo Mauricio',c:'Supervisor de Laboratorio'},
+{id:'W02',pl:'WARNES',n:'Ampuero Bascope Jose Luis',c:'Jefe Regional del CIF'},
+{id:'W03',pl:'WARNES',n:'Sagarnaga Ramos Enrique Gustavo',c:'Supervisor SIMA'},
+{id:'W04',pl:'WARNES',n:'Romero Torrez Edgar',c:'Jefe de Mantenimiento'},
+{id:'W05',pl:'WARNES',n:'Evi Laura Nogales Fernandez',c:'Supervisor SIMA'},
+{id:'W06',pl:'WARNES',n:'Justiniano Garcia Alito',c:'Superintendente de Producción'},
+{id:'W07',pl:'WARNES',n:'Frey Vaca Pereira Vania',c:'Jefe Regional de Gestión Humana'},
+{id:'W08',pl:'WARNES',n:'Guizada Plantarosa Betty Delia',c:'Superintendente de Soporte'},
+{id:'W09',pl:'WARNES',n:'Revollo Revilla Edgar Gonzalo',c:'Gerente de Planta'}
+];
+const EMPTY={jurados:[],ocultos:[],t:{},msg:''};
+const MSG_DEF='Felicitaciones, {nombre}, por su creatividad e innovación al desarrollar soluciones reales y sostenibles que impulsarán el futuro de SOBOCE. ¡Gracias por ser protagonista del mañana!';
+
+/* ---------- Estado compartido ---------- */
+const API='https://script.google.com/macros/s/AKfycbxznYc6_JvTnqGKq0Ue_hlcsgD9QGsZPP3hvPiA2TnQMtNOvW4RaxlC-0-1spD4YrNe/exec';
+let cfg=EMPTY, ev={}, pub=false, loaded=false, q=Promise.resolve(), selPl=null, selJ=null, selP=null, resPl='TODAS', lastWin=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const tituloDe=id=>(cfg.t&&cfg.t[id])||'Proyecto por definir';
+const pasOf=id=>P.find(x=>x.id===id);
+
+function flash(t){const f=$('toast');f.textContent=t;f.classList.remove('hidden');clearTimeout(flash.t);flash.t=setTimeout(()=>f.classList.add('hidden'),4000)}
+function queue(fn){q=q.then(fn).catch(e=>flash('No se pudo guardar: '+((e&&e.message)||'revise sus permisos')));return q}
+function saveCfg(){return Promise.resolve()}
+function saveEv(j,p,s){const k=j+'_'+p;ev={...ev,[k]:{j,p,s}};renderEva();renderRes();
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'evaluar',jurado:j,pasante:p,scores:s})})
+    .then(r=>r.json()).then(d=>{if(!d.ok)flash('No se guardó: '+d.error)})
+    .catch(()=>flash('Sin conexión: su calificación no se guardó. Intente de nuevo.'))}
+function total(s){return s?CRIT.reduce((a,c)=>a+((s[c.id]||0)/5)*c.p,0):null}
+function scoreOf(j,p){const e=ev[j+'_'+p];return e?e.s:null}
+function complete(s){return !!s&&CRIT.every(c=>s[c.id]>=1)}
+function todosJurados(){const oc=new Set(cfg.ocultos||[]);return JURADOS.concat(cfg.jurados||[]).filter(j=>!oc.has(j.id))}
+function juradosDe(pl){return todosJurados().filter(j=>j.pl===pl||j.pl==='NACIONAL')}
+
+async function cargar(){
+  try{
+    const r=await fetch(API,{cache:'no-store'});
+    const d=await r.json();
+    cfg={...EMPTY,jurados:d.config.juradosExtra||[],t:d.config.titulos||{},msg:d.config.mensaje||''};
+    pub=!!d.config.publicar;
+    const o={}; (d.evaluaciones||[]).forEach(x=>{o[x.clave]={j:x.j,p:x.p,s:x.s}}); ev=o;
+    loaded=true; $('notice').classList.add('hidden');
+  }catch(err){
+    $('notice').textContent='No se pudieron cargar los datos. Revise su conexión y recargue la página.';
+    $('notice').classList.remove('hidden');
+  }
+  renderAll();
+}
+async function init(){ await cargar(); setInterval(cargar,20000); }
+function renderAll(){renderChips();renderEva();renderRes();renderCfg()}
+
+/* ---------- Chips de planta ---------- */
+function chipsHTML(sel,withAll){
+  const items=(withAll?['TODAS']:[]).concat(PLANTAS);
+  return items.map(x=>`<button class="chip ${sel===x?'on':''}" data-pl="${esc(x)}">${x==='TODAS'?'Todas las plantas':esc(x)}</button>`).join('');
+}
+function renderChips(){
+  $('plChipsE').innerHTML=chipsE();
+  $('plChipsR').innerHTML=chipsHTML(resPl,true);
+}
+$('plChipsE').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;selPl=b.dataset.pl;selJ=null;selP=null;renderAll()};
+$('plChipsR').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;resPl=b.dataset.pl;renderRes();renderChips()};
+
+/* ---------- EVALUAR ---------- */
+function chipsE(){
+  return PLANTAS.concat(['NACIONAL']).map(x=>`<button class="chip ${selPl===x?'on':''}" data-pl="${x}">${x==='NACIONAL'?'NACIONAL (3 plantas)':x}</button>`).join('');
+}
+function renderEva(){
+  const jur=todosJurados();
+  if(!selPl){
+    $('jSel').innerHTML='<option value="">— Primero seleccione la planta —</option>';
+    $('pasList').innerHTML='<p class="msg">Seleccione la planta para continuar.</p>';
+    $('evaBox').classList.add('hidden');return;
+  }
+  const nac=selPl==='NACIONAL';
+  const lista=jur.filter(j=>j.pl===selPl);
+  if(selJ&&!lista.some(j=>j.id===selJ))selJ=null;
+  $('jSel').innerHTML='<option value="">— Seleccione su nombre —</option>'+lista.map(j=>`<option value="${j.id}" ${selJ===j.id?'selected':''}>${esc(j.n)}</option>`).join('');
+  $('jSel').value=selJ||'';
+  if(!selJ){
+    $('pasList').innerHTML=`<p class="msg">Seleccione su nombre de jurado (${nac?'NACIONAL':esc(selPl)}).</p>`;
+    $('evaBox').classList.add('hidden');return;
+  }
+  const card=x=>{const done=complete(scoreOf(selJ,x.id));return `<div class="pas ${done?'done':''}" data-p="${x.id}">
+      <img src="./${x.id}.jpg" alt="${esc(x.n)}">
+      <div class="nm">${esc(x.n)}</div><div class="ca">${esc(x.c)}</div>
+      <div class="pr">${esc(tituloDe(x.id))}</div>
+      <div class="st">${done?'✔ Calificado por usted':'Pendiente'}</div></div>`};
+  if(nac){
+    $('pasList').innerHTML='<h2>Protagonistas · las tres plantas</h2>'+PLANTAS.map(pl=>`<h3 style="margin:14px 0 8px;color:var(--green)">${pl}</h3><div class="grid">${P.filter(x=>x.pl===pl).map(card).join('')}</div>`).join('');
+  }else{
+    $('pasList').innerHTML=`<h2>Protagonistas · ${esc(selPl)}</h2><div class="grid">${P.filter(x=>x.pl===selPl).map(card).join('')}</div>`;
+  }
+  if(selP&&pasOf(selP)&&(nac||pasOf(selP).pl===selPl))renderFicha();
+  else $('evaBox').classList.add('hidden');
+}
+$('jSel').onchange=e=>{selJ=e.target.value||null;selP=null;renderEva()};
+$('pasList').onclick=e=>{const c=e.target.closest('.pas');if(!c)return;if(!selJ){flash('Primero seleccione su nombre de jurado.');return}selP=c.dataset.p;renderEva();$('evaBox').scrollIntoView({behavior:'smooth',block:'start'})};
+function renderFicha(){
+  const x=pasOf(selP), box=$('evaBox'); box.classList.remove('hidden');
+  const s=scoreOf(selJ,x.id)||{};
+  box.innerHTML=`<div class="evalhead"><img src="./${x.id}.jpg" alt="${esc(x.n)}"><div><div style="font-size:18px;font-weight:700">${esc(x.n)}</div><div class="msg">${esc(x.c)} · ${esc(x.u)}</div><div style="color:var(--green);font-weight:600;margin-top:4px">${esc(tituloDe(x.id))}</div></div></div>`
+  +CRIT.map(c=>`<div class="crit"><div><div class="n">${c.n}<span class="pesos">${c.p}%</span></div><div class="ds">${c.d}</div></div>
+    <div class="sc">${[1,2,3,4,5].map(v=>`<button class="sb ${s[c.id]===v?'on':''}" data-c="${c.id}" data-v="${v}" title="${NIVEL[v]}">${v}</button>`).join('')}</div></div>`).join('')
+  +`<div class="tot">${complete(s)?'Puntaje: '+total(s).toFixed(1)+' / 100':'Califique los cinco criterios'}</div>
+    <p class="msg"><b>1</b> Básico · <b>2</b> Mejorable · <b>3</b> Bueno · <b>4</b> Muy Bueno · <b>5</b> Excelente. Cada clic se guarda al instante.</p>`;
+}
+$('evaBox').onclick=e=>{const b=e.target.closest('.sb');if(!b)return;saveEv(selJ,selP,{...(scoreOf(selJ,selP)||{}),[b.dataset.c]:Number(b.dataset.v)})};
+
+/* ---------- RESULTADOS ---------- */
+function ranking(pl){
+  const base=pl&&pl!=='TODAS'?P.filter(x=>x.pl===pl):P;
+  return base.map(x=>{
+    const ts=juradosDe(x.pl).map(j=>{const s=scoreOf(j.id,x.id);return complete(s)?total(s):null}).filter(v=>v!==null);
+    return {...x,avg:ts.length?ts.reduce((a,b)=>a+b,0)/ts.length:null,n_ev:ts.length,nj:juradosDe(x.pl).length};
+  }).sort((a,b)=>(b.avg??-1)-(a.avg??-1));
+}
+const celebrados=new Set();
+function trofeo(key){return `<svg class="trophy" viewBox="0 0 300 330" aria-label="Trofeo">
+<defs>
+<linearGradient id="gold${key}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f2c12e"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+<linearGradient id="grn${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b7c72"/><stop offset="1" stop-color="#233e39"/></linearGradient>
+<clipPath id="medal${key}"><circle cx="150" cy="118" r="62"/></clipPath>
+</defs>
+<path d="M70 40 H230 C232 110 214 160 150 170 C86 160 68 110 70 40 Z" fill="url(#gold${key})" stroke="#b8860b" stroke-width="2"/>
+<path d="M70 60 C30 60 22 100 40 124 C52 140 70 140 84 132" fill="none" stroke="#e0a800" stroke-width="12" stroke-linecap="round"/>
+<path d="M230 60 C270 60 278 100 260 124 C248 140 230 140 216 132" fill="none" stroke="#e0a800" stroke-width="12" stroke-linecap="round"/>
+<circle cx="150" cy="118" r="70" fill="#fff" stroke="url(#gold${key})" stroke-width="8"/>
+<image id="foto${key}" x="88" y="56" width="124" height="124" clip-path="url(#medal${key})" preserveAspectRatio="xMidYMid slice"/>
+<rect x="132" y="170" width="36" height="46" fill="url(#gold${key})"/>
+<path d="M90 216 H210 L220 240 H80 Z" fill="url(#gold${key})" stroke="#b8860b" stroke-width="2"/>
+<rect x="62" y="240" width="176" height="28" rx="4" fill="url(#grn${key})"/>
+<rect x="44" y="266" width="212" height="22" rx="4" fill="#a2aaad"/>
+<circle cx="90" cy="277" r="6" fill="#1f5fb4"/><circle cx="118" cy="277" r="6" fill="#f2c12e"/><circle cx="146" cy="277" r="6" fill="#c0283a"/><circle cx="174" cy="277" r="6" fill="#e8862a"/><circle cx="202" cy="277" r="6" fill="#3a9a4a"/>
+<text x="150" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">SOBOCE</text>
+</svg>`}
+function stageHTML(pl,w){
+  const key=pl.replace(/\s/g,'_');
+  const msg=(cfg.msg||MSG_DEF).replace(/\{nombre\}/g,w.n);
+  return `<div class="card stage"><span class="kicker">GANADOR · ${esc(pl)}</span>${trofeo(key)}
+  <div class="winname">${esc(w.n)}</div>
+  <div class="winsub">${esc(w.c)} · ${esc(w.u)}</div>
+  <div class="winproj">${esc(tituloDe(w.id))}</div>
+  <div class="winscore">Puntaje promedio: ${w.avg.toFixed(1)} / 100</div>
+  <p class="winmsg">${esc(msg)}</p>
+  <div class="values"><span><i class="dot" style="background:#1f5fb4"></i>Compromiso</span><span><i class="dot" style="background:#f2c12e"></i>Innovación</span><span><i class="dot" style="background:#c0283a"></i>Integridad</span><span><i class="dot" style="background:#e8862a"></i>Trabajo en Equipo</span><span><i class="dot" style="background:#3a9a4a"></i>Sostenibilidad</span></div>
+  <div class="logos-end"><img src="./soboce.png" alt="SOBOCE"><img src="./protagonistas.png" alt="Protagonistas del Mañana"></div></div>`;
+}
+function renderRes(){
+  if(!pub){$('win').innerHTML='<div class="card"><h2>Resultados</h2><p class="msg">Los resultados se publicarán al final del proceso.</p></div>';$('rank').innerHTML='';return;}
+  // Cada planta se evalúa por separado: sus protagonistas deben tener la misma cantidad de evaluaciones.
+  const info={};
+  PLANTAS.forEach(pl=>{
+    const r=ranking(pl), cnts=r.map(x=>x.n_ev);
+    const listo=cnts.length>0&&cnts[0]>0&&cnts.every(c=>c===cnts[0]);
+    info[pl]={r,cnts,listo,w:listo?(r.find(x=>x.avg!==null)||null):null};
+  });
+  const sel=resPl==='TODAS'?PLANTAS:[resPl];
+  let html='';
+  sel.forEach(pl=>{
+    const i=info[pl];
+    if(i.w){html+=stageHTML(pl,i.w);return}
+    const mn=i.cnts.length?Math.min(...i.cnts):0, mx=i.cnts.length?Math.max(...i.cnts):0;
+    html+=`<div class="card"><h2>Ganador ${esc(pl)}</h2><p class="msg">${i.listo?'Aún no hay evaluaciones completas.':'Pendiente: todos los protagonistas de '+esc(pl)+' deben tener la misma cantidad de evaluaciones. Actualmente van de '+mn+' a '+mx+'.'}</p></div>`;
+  });
+  $('win').innerHTML=html;
+  const rows=sel.flatMap(pl=>info[pl].r.map((x,i)=>({x,i,listo:info[pl].listo})));
+  $('rank').innerHTML=`<table><tr><th>#</th><th>Protagonista</th><th>Planta</th><th>Proyecto</th><th>Jurados</th><th>Promedio</th></tr>`+
+    rows.map(({x,i,listo})=>`<tr><td class="${listo&&x.avg!==null&&i===0?'pos':''}">${listo&&x.avg!==null?i+1:'–'}</td><td>${esc(x.n)}</td><td>${esc(x.pl)}</td><td>${esc(tituloDe(x.id))}</td><td>${x.n_ev} de ${x.nj}</td><td><b>${!listo?'Pendiente':x.avg!==null?x.avg.toFixed(1):'Sin evaluar'}</b></td></tr>`).join('')+'</table>';
+  sel.forEach(pl=>{
+    const w=info[pl].w; if(!w)return;
+    const key=pl.replace(/\s/g,'_'), img=document.getElementById('foto'+key);
+    if(img){img.setAttribute('href',`./${w.id}.jpg`);img.setAttributeNS('http://www.w3.org/1999/xlink','href',`./${w.id}.jpg`)}
+    if(img&&!celebrados.has(w.id)){celebrados.add(w.id);celebrar(img.closest('.stage'))}
+  });
+  if(document.activeElement!==$('msgW'))$('msgW').value=cfg.msg||MSG_DEF;
+}
+function celebrar(host){
+  if(!host)return;
+  const cols=['#4b7c72','#233e39','#a2aaad','#f2c12e','#e8862a','#c0283a','#1f5fb4','#3a9a4a','#ffffff'];
+  const pieza=(i,largo)=>{
+    const c=document.createElement('i');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'%';
+    c.style.background=cols[i%cols.length];
+    c.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    c.style.setProperty('--rot',(Math.random()*1080-540)+'deg');
+    c.style.animationDuration=(2.6+Math.random()*2.8)+'s';
+    c.style.animationDelay=(Math.random()*1.2)+'s';
+    if(largo){c.style.width='9px';c.style.height=(60+Math.random()*50)+'px';c.style.borderRadius='5px';}
+    host.appendChild(c);
+    setTimeout(()=>c.remove(),7000);
+  };
+  for(let i=0;i<220;i++)pieza(i,false);
+  for(let i=0;i<36;i++)pieza(i,true);
+}
+/* ---------- CONFIGURACIÓN ---------- */
+function renderCfg(){
+  const GRUPOS=['NACIONAL'].concat(PLANTAS);
+  if(!$('cPl').options.length)$('cPl').innerHTML=GRUPOS.map(x=>`<option value="${x}">${x==='NACIONAL'?'NACIONAL (las 3 plantas)':x}</option>`).join('');
+  $('jList').innerHTML=GRUPOS.map(x=>{
+    const js=todosJurados().filter(j=>j.pl===x);
+    const titulo=x==='NACIONAL'?'NACIONAL · evalúa en las tres plantas':x;
+    return `<p style="margin:8px 0 4px"><b>${titulo}</b> · ${js.length} jurado(s)</p><ul style="margin:0 0 6px">`+js.map(j=>`<li>${esc(j.n)} <span class="msg">${esc(j.c||'')}</span> <button class="d" data-dj="${j.id}" title="Eliminar">×</button></li>`).join('')+'</ul>';
+  }).join('');
+  if(!$('tList').contains(document.activeElement)){
+    $('tList').innerHTML=P.map(x=>`<div class="row" style="margin-bottom:6px"><div style="flex:0 0 260px;font-size:14px"><b>${esc(x.n)}</b><div class="msg">${x.pl}</div></div><input data-tid="${x.id}" value="${esc(cfg.t&&cfg.t[x.id]||'')}" placeholder="Proyecto por definir"></div>`).join('');
+  }
+  if(document.activeElement!==$('msgW'))$('msgW').value=cfg.msg||MSG_DEF;
+}
+$('btnJ').onclick=()=>{const n=$('cJ').value.trim();if(!n)return;cfg={...cfg,jurados:[...cfg.jurados,{id:uid(),n,pl:$('cPl').value}]};$('cJ').value='';saveCfg()};
+$('jList').onclick=e=>{const id=e.target.dataset.dj;if(!id)return;
+  if(JURADOS.some(j=>j.id===id))cfg={...cfg,ocultos:[...(cfg.ocultos||[]),id]};
+  else cfg={...cfg,jurados:(cfg.jurados||[]).filter(j=>j.id!==id)};
+  saveCfg()};
+$('tList').addEventListener('change',e=>{const id=e.target.dataset.tid;if(!id)return;cfg={...cfg,t:{...(cfg.t||{}),[id]:e.target.value.trim()}};saveCfg()});
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.t;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('act',x===b));
+  ['eva','res','cfg'].forEach(s=>$(s).classList.toggle('hidden',s!==t));
+  renderAll();
+});
+init();
+</script>
+</body>
+</html>
